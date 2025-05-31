@@ -22,7 +22,7 @@ Places a processor into the schematic with the code contained within. If ran wit
 
 ## Defmac
 ```
-defmac MacroName arg1 arg2 arg3
+defmac MacroName arg1 arg2 ...
     #macro code
 end
 ```
@@ -30,7 +30,7 @@ end
 Defines a macro.
 
 ## Mac
-`mac MacroName arg1 arg2 arg3`
+`mac MacroName arg1 arg2 ...`
 
 Calls a macro.
 
@@ -57,18 +57,16 @@ Writes a value to a variable.
 ## Pop
 `pop operation output input1 input2`
 
-Computes an operation on one or two numbers. This works mostly the same as `op` would normally, and is useful for precomputing values.
+Performs numeric operations on one or two numbers. This works mostly the same as `op` would normally, and is useful for precomputing values.
 
 ## Strop
-`strop operation output input1 input2 input3`
-
-Does a string operation.
+Performs string operations.
 
 Valid operations:
- - `cat`: Concatenate two strings.
- - `num`: Convert a number to a string.
- - `int`: Convert a number to a string, but removing any decimal component.
- - `substr`: Get a substring between input2 and input3
+ - `strop cat outputStr str1 str2` Concatenate two strings.
+ - `strop num outputStr number` Convert a number to a string.
+ - `strop int outputStr number` Convert a number to a string, but removing any decimal component.
+ - `strop substr outputStr str start end` Get a substring between input2 and input3
 
 ## Strlabel
 `strlabel labelString`
@@ -79,3 +77,79 @@ Appends a label to the output named by the input. This can be used to make jump 
 `strvar scope outputVariable inputString`
 
 Creates an identifier based on the input string, in the desired scope, and writes it to a variable. The valid values for scope are `local` (which defines it to be in the scope `strvar` is executed in), `global`, and `unscoped`. `unscoped` can be used to create dynamic references to links that don't exist yet.
+
+## List
+Performs list operations
+
+ - `list from outputList value1 value2 ...` Creates a list from all the arguments to the instruction. This is the intended way to initialize a list.
+ - `list set outputList inputList value index` Sets the value at an index.
+ - `list get output inputList index` Gets the value at an index.
+ - `list append outputList inputList value` Appends a value to a list.
+ - `list insert outputList inputList value index` Inserts a value at an index.
+ - `list del outputList inputList index` Removes a value at an index.
+ - `list len output inputList` Gets the length of a list
+ - `list index output inputList value` Finds the first instance of value and returns it's index
+ - `list in output inputList value` Checks if a value exists in a list
+
+## Table
+Performs table operations
+
+ - `table from outputTable key1 value1 key2 value2 ...` Creates a table as key value pairs defined sequentially. This is the intended way to initialize a table.
+ - `table set outputTable inputTable value key` Sets the value of a key.
+ - `table get output inputTable key` Gets the value of a key.
+ - `table del outputTable inputTable key` Removes a key.
+ - `table in output inputTable key` Checks if a key exists.
+
+## If
+```
+if cond a b
+    #
+elif cond a b
+
+else
+
+end
+```
+
+Performs a conditional check. Supports the same conditions as `jump` excluding `always`. This DOES NOT compile into jumps, it is purely executed on compile.
+
+## While
+```
+while condition a b
+
+end
+```
+
+Loops while a condition is true.
+
+## For
+```
+for operator
+
+end
+```
+
+Loops based on an operator. Valid operators are:
+ - `for range output start stop step` or `for range output stop` iterates from `start` to `stop`-1 in steps of `step` (start defaults to 0, and step defaults to 1).
+ - `for list output inputList` iterates over the values in a list.
+ - `for enumerate index value inputList` iterates over a list, returning both the value, and it's index.
+ - `for table key value inputTable` iterates over a table, returning the key and value.
+
+## Discard
+```
+discard arg1 arg2 ...
+
+end
+```
+
+Executes the contained code, while writing no code to the output, and making no changes to anything unless passed in as an argument.
+
+## Log
+`log input1 input2 ...`
+
+Print out to the console, all arguments are concatenated together and printed. useful for debugging.
+
+## Error
+`error input1 input2 ...`
+
+Works like `log`, but instead of logging, it triggers an error.
