@@ -103,7 +103,7 @@ Performs table operations
 ## If
 ```
 if cond a b
-    #
+
 elif cond a b
 
 else
