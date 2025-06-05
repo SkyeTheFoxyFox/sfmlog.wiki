@@ -103,6 +103,15 @@ Performs table operations
  - `table del outputTable inputTable key` Removes a key.
  - `table in output inputTable key` Checks if a key exists.
 
+## File
+Allows for reading from files
+
+ - `file open fileVar path` Opens a text file.
+ - `file openbin fileVar path` Opens a binary file.
+ - `file close fileVar` Closes a file.
+ - `file read outputString fileVar` Reads the contents of a text file to a string.
+ - `file readbytes outputNumber fileVar count [endianness]` Reads count bytes from a binary file with the given endianness (default big endian)
+
 ## If
 ```
 if cond a b
