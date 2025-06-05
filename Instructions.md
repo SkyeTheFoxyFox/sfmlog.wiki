@@ -64,7 +64,7 @@ Performs string operations.
 
 Valid operations:
  - `strop cat outputStr str1 str2 ...` Concatenate any number of values to a string.
- - `strop num outputStr number` Convert a string to a number.
+ - `strop num outputNum string` Convert a string to a number.
  - `strop substr outputStr str start end` Get a substring between input2 and input3
 
 ## Strlabel
