@@ -63,9 +63,8 @@ Performs numeric operations on one or two numbers. This works mostly the same as
 Performs string operations.
 
 Valid operations:
- - `strop cat outputStr str1 str2` Concatenate two strings.
- - `strop num outputStr number` Convert a number to a string.
- - `strop int outputStr number` Convert a number to a string, but removing any decimal component.
+ - `strop cat outputStr str1 str2 ...` Concatenate any number of values to a string.
+ - `strop num outputStr number` Convert a string to a number.
  - `strop substr outputStr str start end` Get a substring between input2 and input3
 
 ## Strlabel
