@@ -65,7 +65,11 @@ Performs string operations.
 Valid operations:
  - `strop cat outputStr str1 str2 ...` Concatenate any number of values to a string.
  - `strop num outputNum string` Convert a string to a number.
- - `strop substr outputStr str start end` Get a substring between input2 and input3
+ - `strop substr outputStr str start end` Get a substring between start and end.
+ - `strop rematch outStr str pattern` Find the first match of a regex pattern in `str`.
+ - `strop refind start end str pattern` Find the start and end of the first match.
+ - `strop regroups outList str pattern` Get all groups for the first match.
+ - `strop rematchall outList str pattern` Find all matches.
 
 ## Strlabel
 `strlabel labelString`
