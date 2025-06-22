@@ -67,6 +67,7 @@ Valid operations:
  - `strop num outputNum string` Convert a string to a number.
  - `strop charat outputChar string index` Get the character at an index of a string.
  - `strop substr outputStr str start end` Get a substring between start and end.
+ - `strop split outputStr str splitStr` Split a string on another string.
  - `strop rematch outStr str pattern` Find the first match of a regex pattern in `str`.
  - `strop refind start end str pattern` Find the start and end of the first match.
  - `strop regroups outList str pattern` Get all groups for the first match.
