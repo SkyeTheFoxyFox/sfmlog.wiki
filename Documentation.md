@@ -1,6 +1,6 @@
 A rundown of the syntax and behavior of each instruction.
 
-#Instructions
+# Instructions
 ## Import
 `import file/path.sfmlib`
 
