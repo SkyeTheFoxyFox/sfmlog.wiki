@@ -1,4 +1,8 @@
-A rundown of the syntax and behavior of each instruction.
+The basic documentation of all the sfmlog instructions, as well as some other things that need to be known.
+
+## Global variables
+
+Global variables are referenced with `$`, for example `$playerHealth`. This syntax also works with labels `$Label:` and `jump $Label`. Global variables aren't affected by the scope of the macro they're in.
 
 # Instructions
 ## Import
