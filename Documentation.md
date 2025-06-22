@@ -4,6 +4,19 @@ The basic documentation of all the sfmlog instructions, as well as some other th
 
 Global variables are referenced with `$`, for example `$playerHealth`. This syntax also works with labels `$Label:` and `jump $Label`. Global variables aren't affected by the scope of the macro they're in.
 
+## Special variables
+
+These are variables used to give more information to sfmlog.
+### Configuration
+ - `$PROCESSOR_TYPE`: The default type of processor to use for `proc` if not defined. Defaults to `@micro-processor`
+ - `$SCHEMATIC_NAME`: The name of the output schematic.
+ - `$SCHEMATIC_DESCRIPTION`: The description of the output schematic.
+### Information
+ - `@cwd`: The path to the current file.
+ - `@ctime`: Epoch time in milliseconds.
+ - `@ptime`: Execution time of sfmlog in milliseconds.
+
+
 # Instructions
 ## Import
 `import file/path.sfmlib`
