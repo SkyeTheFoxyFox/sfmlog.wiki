@@ -15,6 +15,8 @@ These are variables used to give more information to sfmlog.
  - `@cwd`: The path to the current file.
  - `@ctime`: Epoch time in milliseconds.
  - `@ptime`: Execution time of sfmlog in milliseconds.
+### Throwaway
+ - `_`: Any value written to it will be discarded, useful if you don't care about the output of an instruction.
 
 
 # Instructions
