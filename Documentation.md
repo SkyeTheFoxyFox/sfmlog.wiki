@@ -2,7 +2,7 @@ The basic documentation of all the sfmlog instructions, as well as some other th
 
 ## Global variables
 
-Global variables are referenced with `$`, for example `$playerHealth`. This syntax also works with labels `$Label:` and `jump $Label`. Global variables aren't affected by the scope of the macro they're in.
+Global variables are referenced with `$`, for example `$playerHealth`. Global variables aren't affected by the scope of the macro or function they're in.
 
 ## Special variables
 
@@ -52,7 +52,21 @@ Defines a macro.
 ## Mac
 `mac MacroName arg1 arg2 ...`
 
-Calls a macro.
+Calls a macro, executing the code contained within.
+
+## Deffun
+```
+deffun FunctionName >input <output <>bidirectional ...
+    #function code
+end
+```
+
+Defines a function. use `>`, `<`, or `<>` before the argument to define if it's an input, output, or both, avoid unnecessary flow directions for performance.
+
+## Fun
+`fun FunctionName arg1 arg2 ...`
+
+Calls a function, the code for the function is only included in processors it's called in, and is executed when the processor finishes (can be used for some goofy stuff with globals).
 
 ## Getmac
 `getmac macroVar MacroName`
