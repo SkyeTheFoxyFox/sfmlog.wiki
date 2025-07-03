@@ -52,7 +52,7 @@ Defines a macro.
 ## Mac
 `mac MacroName arg1 arg2 ...`
 
-Calls a macro, executing the code contained within.
+Calls a macro, executing the code contained within. Unless needed, use `call`.
 
 ## Deffun
 ```
@@ -66,7 +66,8 @@ Defines a function. use `>`, `<`, or `<>` before the argument to define if it's 
 ## Fun
 `fun FunctionName arg1 arg2 ...`
 
-Calls a function, the code for the function is only included in processors it's called in, and is executed when the processor finishes (can be used for some goofy stuff with globals).
+Calls a function, the code for the function is only included in processors it's called in, and is executed when the processor finishes (can be used for some goofy stuff with globals). Unless needed, use `call`.
+
 ## Call
 `call CallableName arg1 arg2 ...`
 
