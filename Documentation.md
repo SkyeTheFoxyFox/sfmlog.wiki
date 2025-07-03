@@ -70,7 +70,7 @@ Calls a function, the code for the function is only included in processors it's 
 ## Call
 `call CallableName arg1 arg2 ...`
 
-Calls something, either a function or a macro. This is generally the recommended option over `fun` and `mac`
+Calls something, either a function or a macro. This is generally the recommended option over `fun` and `mac`.
 
 ## Getmac
 `getmac macroVar MacroName`
