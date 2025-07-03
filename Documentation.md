@@ -67,6 +67,10 @@ Defines a function. use `>`, `<`, or `<>` before the argument to define if it's 
 `fun FunctionName arg1 arg2 ...`
 
 Calls a function, the code for the function is only included in processors it's called in, and is executed when the processor finishes (can be used for some goofy stuff with globals).
+## Call
+`call CallableName arg1 arg2 ...`
+
+Calls something, either a function or a macro. This is generally the recommended option over `fun` and `mac`
 
 ## Getmac
 `getmac macroVar MacroName`
