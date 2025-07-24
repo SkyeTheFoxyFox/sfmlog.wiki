@@ -73,16 +73,6 @@ Calls a function, the code for the function is only included in processors it's 
 
 Calls something, either a function or a macro. This is generally the recommended option over `fun` and `mac`.
 
-## Getmac
-`getmac macroVar MacroName`
-
-Wraps a macro into a variable. This can be useful for passing macros into macros, and storing into tables or lists for use later.
-
-## Setmac
-`setmac MacroName macroVar`
-
-Unwraps a macro from a variable.
-
 ## Type
 `type output input`
 
