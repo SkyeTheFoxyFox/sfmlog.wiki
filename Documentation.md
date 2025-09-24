@@ -131,7 +131,7 @@ Performs table operations
 
  - `table from table key1 value1 key2 value2 ...` Creates a table as key value pairs defined sequentially. This is the intended way to initialize a table.
  - `table copy outputTable inputTable` Creates a new table with the same elements as the input table.
- - `table set table value key` Sets the value of a key.
+ - `table set table key value` Sets the value of a key.
  - `table get output table key` Gets the value of a key.
  - `table del table key` Removes a key.
  - `table in output table key` Checks if a key exists.
