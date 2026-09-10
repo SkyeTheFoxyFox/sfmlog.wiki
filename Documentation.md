@@ -112,6 +112,19 @@ Appends a label to the output named by the input. This can be used to make jump 
 
 Creates an identifier based on the input string, in the desired scope, and writes it to a variable. The valid values for scope are `local` (which defines it to be in the scope `strvar` is executed in), `global`, and `unscoped`. `unscoped` can be used to create dynamic references to links that don't exist yet.
 
+## Jmpstr
+`jmpstr outputString Label1 Label2 ...`
+
+`jmpstr outputString listOfLabels`
+
+Converts a set of labels into a string that can be indexed by `read` for time and space efficient jump tables, E.g. 
+```
+jmpstr jmp Label1 Label2 Label3 # defined elsewhere
+read @counter jmp index
+```
+
+warning: `outputString` isn't actually a string during build, as it's not possible to know label locations until after the preprocessor runs, so no preprocessor instructions can be used with it.
+
 ## List
 Performs list operations
 
